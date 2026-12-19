@@ -19,9 +19,118 @@
   </div>
   <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
-  <main id="top" class="container" style="padding-block: 4rem;">
-    <p style="color: var(--text-muted);">Setting up Meridian layout and theme system...</p>
+  <!-- Floating Pill Navigation -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-pill" aria-label="Primary Navigation">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M4 17L10 6L14 13L20 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="20" cy="5" r="2.2" fill="var(--accent)"/>
+            <circle cx="4" cy="17" r="2.2" fill="var(--accent-warm)"/>
+          </svg>
+        </span>
+        <span class="brand-name">meridian<span class="brand-dot">.</span></span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#catalog" class="nav-link">Explore</a>
+        <a href="#roadmaps" class="nav-link">Career Paths</a>
+        <a href="#studio" class="nav-link">Studio UX</a>
+        <a href="#degrees" class="nav-link">Degrees &amp; Plans</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="cmd-trigger" id="cmdTrigger" type="button" aria-label="Open course search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <span class="cmd-label">Search courses</span>
+          <kbd class="kbd-hint">⌘K</kbd>
+        </button>
+
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Switch theme">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <button class="path-btn" id="openDrawerBtn" type="button" aria-label="Open My Learning Path">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+          </svg>
+          <span>My Path</span>
+          <span class="badge-count" id="savedCount">0</span>
+        </button>
+
+        <button class="btn-primary btn-sm hide-mobile" id="joinBtn" type="button">Start Free</button>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-sheet" id="mobileSheet" aria-hidden="true">
+      <a href="#catalog" class="mobile-link">Explore Catalog</a>
+      <a href="#roadmaps" class="mobile-link">Career Paths</a>
+      <a href="#studio" class="mobile-link">Learning Studio</a>
+      <a href="#degrees" class="mobile-link">Degrees &amp; Plans</a>
+      <div class="mobile-sheet-actions">
+        <button class="btn-secondary full-width" id="mobileSearchBtn" type="button">Search Catalog</button>
+        <button class="btn-primary full-width" id="mobileJoinBtn" type="button">Start Free Trial</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill reveal-up">
+            <span class="pulse-dot"></span>
+            <span>Cohort 2027 Open • 160+ Partner Universities &amp; Research Labs</span>
+          </div>
+
+          <h1 class="hero-title reveal-up" data-delay="1">
+            Learn from the minds shaping <span class="serif-italic">tomorrow’s</span> craft.
+          </h1>
+
+          <p class="hero-subtitle reveal-up" data-delay="2">
+            University-backed specializations, hands-on research labs, and verified industry credentials—delivered inside a calm, tactile workspace built for deep focus.
+          </p>
+
+          <div class="intent-box reveal-up" data-delay="3">
+            <form class="intent-form" id="heroSearchForm">
+              <svg class="intent-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+              </svg>
+              <input
+                type="text"
+                id="heroSearchInput"
+                placeholder="What skill or career credential are you aiming for?"
+                autocomplete="off"
+                aria-label="Search skills or career goals"
+              />
+              <button type="submit" class="btn-primary">Find Track</button>
+            </form>
+            <div class="intent-chips" aria-label="Popular goals">
+              <span class="chips-label">Trending:</span>
+              <button type="button" class="intent-chip" data-filter="ai">Agentic AI</button>
+              <button type="button" class="intent-chip" data-filter="design">Spatial UI</button>
+              <button type="button" class="intent-chip" data-filter="data">Quant &amp; ML</button>
+              <button type="button" class="intent-chip" data-filter="engineering">Rust Systems</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <script src="app.js"></script>
 
   <footer class="site-footer container">
     <div class="footer-bottom">
