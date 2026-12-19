@@ -1311,3 +1311,284 @@ button {
   text-decoration: underline;
   padding: 0;
 }
+
+/* Guided career roadmaps */
+.roadmap-shell {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 2.2rem;
+  backdrop-filter: blur(18px);
+}
+
+.roadmap-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.roadmap-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.35rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+
+.road-pill {
+  border: 0;
+  background: transparent;
+  padding: 0.52rem 1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: all 0.22s ease;
+}
+
+.road-pill.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.roadmap-body {
+  display: grid;
+  grid-template-columns: 1fr 1.65fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.roadmap-summary {
+  padding: 1.4rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+
+.roadmap-summary h3 {
+  margin: 0.4rem 0 0.6rem;
+  font-size: 1.35rem;
+}
+
+.roadmap-summary p {
+  margin: 0 0 1.25rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.outcome-pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.outcome-box {
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+}
+
+.outcome-box strong {
+  display: block;
+  font-size: 1.15rem;
+}
+
+.outcome-box span {
+  font-size: 0.75rem;
+  color: var(--text-subtle);
+}
+
+.roadmap-steps {
+  display: grid;
+  gap: 0.9rem;
+  position: relative;
+}
+
+.road-step {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.road-step:hover {
+  border-color: var(--accent);
+  transform: translateX(4px);
+}
+
+.step-index {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(200, 245, 80, 0.14);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+[data-theme="light"] .step-index {
+  color: #466500;
+  background: rgba(180, 230, 53, 0.3);
+}
+
+.road-step h4 {
+  margin: 0 0 0.2rem;
+  font-size: 1rem;
+}
+
+.road-step p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Interactive learning studio preview */
+.studio-frame {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card-solid);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.studio-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(127, 134, 150, 0.05);
+}
+
+.studio-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.studio-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.studio-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.studio-tabs {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.studio-tab {
+  border: 0;
+  background: transparent;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.studio-tab.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.studio-viewport {
+  padding: 1.5rem;
+  min-height: 340px;
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: 1.5rem;
+}
+
+.studio-pane {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.video-stage {
+  position: relative;
+  height: 210px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, #131829, #1d273c 55%, #192312);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+  color: #f4f5f7;
+}
+
+.play-circle {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 0;
+  margin: auto;
+  font-size: 1.1rem;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 12px rgba(200, 245, 80, 0.14);
+}
+
+.transcript-line {
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.transcript-line.active {
+  border-color: var(--accent);
+  color: var(--text);
+  background: rgba(200, 245, 80, 0.08);
+}
+
+.code-block {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.65;
+  margin: 0;
+  overflow-x: auto;
+  color: #d6e2ff;
+}
+
+[data-theme="light"] .code-block {
+  color: #1f2937;
+}

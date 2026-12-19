@@ -78,12 +78,14 @@
     });
   }
   animateCounters();
-  const { courses } = window.MERIDIAN_DATA;
+  const { courses, roadmaps, studioModes } = window.MERIDIAN_DATA;
   const state = {
     category: "all",
     search: "",
     level: "all",
     format: "all",
+    roadmap: "ai-architect",
+    studioMode: "lecture",
     savedIds: JSON.parse(localStorage.getItem("meridian_saved") || '["agentic-systems"]')
   };
 
@@ -239,6 +241,87 @@
     });
   });
 
+  const roadmapContent = $("#roadmapContent");
+  function renderRoadmap() {
+    const data = roadmaps[state.roadmap];
+    roadmapContent.innerHTML = `
+      <div class="roadmap-summary">
+        <span class="section-kicker">${data.kicker}</span>
+        <h3>${data.title}</h3>
+        <p>${data.desc}</p>
+        <div class="outcome-pills">
+          <div class="outcome-box">
+            <strong>${data.salary}</strong>
+            <span>Median US/EU Comp</span>
+          </div>
+          <div class="outcome-box">
+            <strong>${data.steps.length} Credentials</strong>
+            <span>${data.roles}</span>
+          </div>
+        </div>
+        <button class="btn-primary full-width" id="addRoadmapBtn" type="button">Add Full Track to My Path</button>
+      </div>
+      <div class="roadmap-steps">
+        ${data.steps
+          .map(
+            (s) => `
+          <div class="road-step">
+            <span class="step-index">${s.step}</span>
+            <div>
+              <h4>${s.title}</h4>
+              <p>${s.meta}</p>
+            </div>
+            <button class="btn-ghost-sm inspect-trigger" data-course-id="${s.id}" type="button">Inspect →</button>
+          </div>
+        `
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
+  $$(".road-pill", $("#roadmapSwitcher")).forEach((pill) => {
+    pill.addEventListener("click", () => {
+      $$(".road-pill").forEach((p) => p.classList.remove("active"));
+      pill.classList.add("active");
+      state.roadmap = pill.dataset.roadmap;
+      renderRoadmap();
+    });
+  });
+
+  const studioViewport = $("#studioViewport");
+  function renderStudio() {
+    const mode = studioModes[state.studioMode];
+    studioViewport.innerHTML = `
+      <div class="studio-pane">
+        <span class="mono-tag">${mode.leftTitle}</span>
+        ${mode.leftHtml}
+      </div>
+      <div class="studio-pane">
+        <span class="mono-tag">${mode.rightTitle}</span>
+        ${mode.rightHtml}
+      </div>
+    `;
+    const playBtn = $("#studioPlayBtn");
+    if (playBtn) {
+      playBtn.addEventListener("click", () => {
+        const playing = playBtn.textContent.trim() === "❚❚";
+        playBtn.textContent = playing ? "▶" : "❚❚";
+      });
+    }
+  }
+
+  $$(".studio-tab", $("#studioTabs")).forEach((tab) => {
+    tab.addEventListener("click", () => {
+      $$(".studio-tab").forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      state.studioMode = tab.dataset.mode;
+      renderStudio();
+    });
+  });
+
   renderCourses();
+  renderRoadmap();
+  renderStudio();
   requestAnimationFrame(() => moveGlider($(".cat-tab.active", categoryTabs)));
 })();
