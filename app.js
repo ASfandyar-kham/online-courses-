@@ -189,23 +189,71 @@
       tab.setAttribute("aria-selected", "true");
       moveGlider(tab);
       state.category = tab.dataset.cat;
-      renderCourses();
+      let billing = "monthly";
+  $$(".bill-btn", $("#billingToggle")).forEach((btn) => {
+    btn.addEventListener("click", () => {
+      $$(".bill-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      billing = btn.dataset.billing;
+      $$(".amount").forEach((el) => {
+        el.textContent = el.dataset[billing];
+      });
+    });
+  });
+
+  renderCourses();
     });
   });
 
   catalogSearch.addEventListener("input", (e) => {
     state.search = e.target.value;
-    renderCourses();
+    let billing = "monthly";
+  $$(".bill-btn", $("#billingToggle")).forEach((btn) => {
+    btn.addEventListener("click", () => {
+      $$(".bill-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      billing = btn.dataset.billing;
+      $$(".amount").forEach((el) => {
+        el.textContent = el.dataset[billing];
+      });
+    });
+  });
+
+  renderCourses();
   });
 
   levelSelect.addEventListener("change", (e) => {
     state.level = e.target.value;
-    renderCourses();
+    let billing = "monthly";
+  $$(".bill-btn", $("#billingToggle")).forEach((btn) => {
+    btn.addEventListener("click", () => {
+      $$(".bill-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      billing = btn.dataset.billing;
+      $$(".amount").forEach((el) => {
+        el.textContent = el.dataset[billing];
+      });
+    });
+  });
+
+  renderCourses();
   });
 
   formatSelect.addEventListener("change", (e) => {
     state.format = e.target.value;
-    renderCourses();
+    let billing = "monthly";
+  $$(".bill-btn", $("#billingToggle")).forEach((btn) => {
+    btn.addEventListener("click", () => {
+      $$(".bill-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      billing = btn.dataset.billing;
+      $$(".amount").forEach((el) => {
+        el.textContent = el.dataset[billing];
+      });
+    });
+  });
+
+  renderCourses();
   });
 
   resetFiltersBtn.addEventListener("click", () => {
@@ -220,7 +268,19 @@
     $$(".cat-tab", categoryTabs).forEach((t) => t.classList.remove("active"));
     allTab.classList.add("active");
     moveGlider(allTab);
-    renderCourses();
+    let billing = "monthly";
+  $$(".bill-btn", $("#billingToggle")).forEach((btn) => {
+    btn.addEventListener("click", () => {
+      $$(".bill-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      billing = btn.dataset.billing;
+      $$(".amount").forEach((el) => {
+        el.textContent = el.dataset[billing];
+      });
+    });
+  });
+
+  renderCourses();
   });
 
   $("#heroSearchForm").addEventListener("submit", (e) => {
@@ -228,7 +288,19 @@
     const val = $("#heroSearchInput").value.trim();
     state.search = val;
     catalogSearch.value = val;
-    renderCourses();
+    let billing = "monthly";
+  $$(".bill-btn", $("#billingToggle")).forEach((btn) => {
+    btn.addEventListener("click", () => {
+      $$(".bill-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      billing = btn.dataset.billing;
+      $$(".amount").forEach((el) => {
+        el.textContent = el.dataset[billing];
+      });
+    });
+  });
+
+  renderCourses();
     $("#catalog").scrollIntoView({ behavior: "smooth" });
   });
 
@@ -317,6 +389,18 @@
       tab.classList.add("active");
       state.studioMode = tab.dataset.mode;
       renderStudio();
+    });
+  });
+
+  let billing = "monthly";
+  $$(".bill-btn", $("#billingToggle")).forEach((btn) => {
+    btn.addEventListener("click", () => {
+      $$(".bill-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      billing = btn.dataset.billing;
+      $$(".amount").forEach((el) => {
+        el.textContent = el.dataset[billing];
+      });
     });
   });
 
