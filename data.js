@@ -212,5 +212,130 @@ window.MERIDIAN_DATA = {
         { week: "Week 2", title: "Generative Binder Design Labs", detail: "Scoring stability and affinity in a browser-hosted notebook." }
       ]
     }
-  ]
+  ],
+
+  roadmaps: {
+    "ai-architect": {
+      kicker: "ROLE TRACK • 14 WEEKS",
+      title: "Applied AI Systems Architect",
+      desc: "Go from foundational post-training to shipping evaluated, low-latency multi-agent systems backed by Stanford & DeepMind credentials.",
+      salary: "$185k – $260k",
+      roles: "AI Engineer, Agent Architect",
+      steps: [
+        { id: "agentic-systems", step: "01", title: "Multi-Agent Reasoning & Eval Systems", meta: "Stanford AI Lab • 6 wks" },
+        { id: "llm-post-training", step: "02", title: "Post-Training, RLHF & Synthetic Data", meta: "DeepMind Edu • 6 wks" },
+        { id: "cloud-gpu-kernels", step: "03", title: "GPU Kernels & High-Throughput Inference", meta: "Berkeley SkyLab • 3 wks" }
+      ]
+    },
+    "spatial-designer": {
+      kicker: "ROLE TRACK • 9 WEEKS",
+      title: "Staff Product & AI Designer",
+      desc: "Combine scalable design token systems with kinetic motion craft and human-AI interaction patterns used by modern product teams.",
+      salary: "$160k – $225k",
+      roles: "Staff Designer, Design Engineer",
+      steps: [
+        { id: "spatial-design-systems", step: "01", title: "Spatial Design Systems & Motion Craft", meta: "Figma Design Lab • 5 wks" },
+        { id: "ai-product-ux", step: "02", title: "Generative UX & Human-AI Interaction", meta: "MIT Open Learning • 4 wks" }
+      ]
+    },
+    "quant-ml": {
+      kicker: "ROLE TRACK • 15 WEEKS",
+      title: "Quantitative ML & Systems Lead",
+      desc: "Pair rigorous Bayesian time-series modeling with deterministic Rust infrastructure for high-reliability analytical platforms.",
+      salary: "$195k – $290k",
+      roles: "Quant Researcher, ML Platform Lead",
+      steps: [
+        { id: "quant-probabilistic-ml", step: "01", title: "Probabilistic ML & Quantitative Alpha", meta: "Imperial College • 7 wks" },
+        { id: "rust-distributed", step: "02", title: "Distributed Consensus & Rust Infrastructure", meta: "ETH Zürich • 8 wks" }
+      ]
+    }
+  },
+
+  studioModes: {
+    lecture: {
+      leftTitle: "Interactive Concept Stream",
+      leftHtml: `
+        <div class="video-stage">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.76rem;opacity:0.85">
+            <span>● 4K60 • Chapter 03: Guardrail Routers</span>
+            <span class="mono-tag" style="color:#c8f550">1.25x</span>
+          </div>
+          <button class="play-circle" type="button" id="studioPlayBtn" aria-label="Toggle lecture playback">▶</button>
+          <div style="display:flex;justify-content:space-between;font-size:0.75rem;opacity:0.8">
+            <span>08:42 / 14:15</span>
+            <span>Interactive Checkpoint Ready</span>
+          </div>
+        </div>
+        <div style="font-size:0.85rem;color:var(--text-muted)">
+          Pause at any timestamp to fork the instructor’s live diagram directly into your personal notebook.
+        </div>
+      `,
+      rightTitle: "Synced Smart Transcript",
+      rightHtml: `
+        <div class="transcript-line">
+          <strong>08:12</strong> — Why naive retry loops amplify downstream token latency by 4x.
+        </div>
+        <div class="transcript-line active">
+          <strong>08:42</strong> — Notice how deterministic schema validation intercepts malformed tool arguments before execution.
+        </div>
+        <div class="transcript-line">
+          <strong>09:18</strong> — Next: let's benchmark semantic vs. rule-based guardrails on 500 edge cases.
+        </div>
+      `
+    },
+    sandbox: {
+      leftTitle: "Cloud Lab • main.py (No Local Setup)",
+      leftHtml: `
+        <pre class="code-block"><code>from meridian_eval import GuardrailGraph, SchemaGate
+
+graph = GuardrailGraph(model="open-reasoner-v3")
+graph.add_gate("verify_sql", SchemaGate(read_only=True))
+
+@graph.node("synthesize")
+async def run_query(state):
+    result = await state.call_tool("warehouse_read")
+    return {"verified": True, "rows": len(result)}
+
+# Live Assertion: 42/42 adversarial probes passed (18ms overhead)</code></pre>
+      `,
+      rightTitle: "Live Eval Telemetry",
+      rightHtml: `
+        <div class="outcome-box">
+          <strong>42 / 42 Passed</strong>
+          <span>Safety &amp; Schema Invariants</span>
+        </div>
+        <div class="outcome-box">
+          <strong>18.4 ms</strong>
+          <span>Median Guardrail Overhead</span>
+        </div>
+        <div class="transcript-line active">
+          <strong>AI Tutor Hint:</strong> Your read-only gate caught 3 injection attempts in test batch #7. Ready to submit capstone!
+        </div>
+      `
+    },
+    critique: {
+      leftTitle: "Cohort Peer Studio • 14 Active Peers",
+      leftHtml: `
+        <div class="transcript-line active">
+          <strong>Elena R. (Stanford TA):</strong> Clean separation between planner and verifier nodes. Try bounding max recursion depth to 4.
+        </div>
+        <div class="transcript-line">
+          <strong>Marcus K. (Zurich Cohort):</strong> Forked your eval harness and ran it against multilingual prompts—98.4% pass rate!
+        </div>
+        <div class="transcript-line">
+          <strong>Priya S.:</strong> Loved the latency flamegraph in your README. Endorsed for Portfolio Verification ✓
+        </div>
+      `,
+      rightTitle: "Verified Credential Progress",
+      rightHtml: `
+        <div class="outcome-box">
+          <strong>94% Mastery</strong>
+          <span>3 of 4 Capstone Rubrics Signed</span>
+        </div>
+        <div class="transcript-line">
+          Once 2 peer critiques and 1 automated eval suite pass, your Stanford AI Lab certificate mints automatically.
+        </div>
+      `
+    }
+  }
 };

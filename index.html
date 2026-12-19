@@ -302,6 +302,54 @@
 
       <div class="course-grid" id="courseGrid"></div>
     </section>
+
+    <section class="section container" id="roadmaps">
+      <div class="roadmap-shell reveal-up">
+        <div class="roadmap-head">
+          <div>
+            <span class="section-kicker">GUIDED CAREER ARCHITECTURE</span>
+            <h2 class="section-title">Stackable credentials that map directly to <span class="serif-italic">real roles</span>.</h2>
+          </div>
+          <div class="roadmap-switcher" id="roadmapSwitcher" role="tablist" aria-label="Career roadmaps">
+            <button class="road-pill active" data-roadmap="ai-architect" type="button">AI Systems Architect</button>
+            <button class="road-pill" data-roadmap="spatial-designer" type="button">Staff Product Designer</button>
+            <button class="road-pill" data-roadmap="quant-ml" type="button">Applied Quant &amp; ML</button>
+          </div>
+        </div>
+
+        <div class="roadmap-body" id="roadmapContent"></div>
+      </div>
+    </section>
+
+    <section class="section container" id="studio">
+      <div class="section-head reveal-up">
+        <div>
+          <span class="section-kicker">THE ANTI-VIDEO-DUMP WORKSPACE</span>
+          <h2 class="section-title">Inside the <span class="serif-italic">Meridian Studio</span> experience.</h2>
+        </div>
+        <p class="section-desc">Switch modes below to preview how lectures, interactive sandboxes, and live peer reviews live side by side without tab switching.</p>
+      </div>
+
+      <div class="studio-frame reveal-up">
+        <div class="studio-topbar">
+          <div class="studio-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="studio-breadcrumb">
+            <span class="mono-tag">STANFORD AI LAB</span>
+            <span>/</span>
+            <span>Module 03: Tool-Calling Graphs &amp; Guardrails</span>
+          </div>
+          <div class="studio-tabs" id="studioTabs">
+            <button class="studio-tab active" data-mode="lecture" type="button">Adaptive Lecture</button>
+            <button class="studio-tab" data-mode="sandbox" type="button">Live Sandbox</button>
+            <button class="studio-tab" data-mode="critique" type="button">Cohort Review</button>
+          </div>
+        </div>
+
+        <div class="studio-viewport" id="studioViewport"></div>
+      </div>
+    </section>
   </main>
 
   <script src="data.js"></script>
