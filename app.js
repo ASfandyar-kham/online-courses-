@@ -138,7 +138,8 @@
   function moveGlider(activeTab) {
     if (!activeTab || !tabGlider) return;
     tabGlider.style.width = `${activeTab.offsetWidth}px`;
-    tabGlider.style.transform = `translateX(${activeTab.offsetLeft - 5}px)`;
+    tabGlider.style.height = `${activeTab.offsetHeight}px`;
+    tabGlider.style.transform = `translate3d(${activeTab.offsetLeft}px, ${activeTab.offsetTop}px, 0)`;
   }
 
   window.addEventListener("resize", () => {
