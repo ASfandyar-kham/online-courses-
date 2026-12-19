@@ -79,15 +79,70 @@
   }
   animateCounters();
   const { courses } = window.MERIDIAN_DATA;
+  const state = {
+    category: "all",
+    search: "",
+    level: "all",
+    format: "all",
+    savedIds: JSON.parse(localStorage.getItem("meridian_saved") || '["agentic-systems"]')
+  };
+
   const courseGrid = $("#courseGrid");
   const resultsCount = $("#resultsCount");
-  const savedIds = JSON.parse(localStorage.getItem("meridian_saved") || '["agentic-systems"]');
+  const resetFiltersBtn = $("#resetFiltersBtn");
+  const categoryTabs = $("#categoryTabs");
+  const tabGlider = $("#tabGlider");
+  const catalogSearch = $("#catalogSearch");
+  const levelSelect = $("#levelSelect");
+  const formatSelect = $("#formatSelect");
+
+  function moveGlider(activeTab) {
+    if (!activeTab || !tabGlider) return;
+    tabGlider.style.width = `${activeTab.offsetWidth}px`;
+    tabGlider.style.transform = `translateX(${activeTab.offsetLeft - 5}px)`;
+  }
+
+  window.addEventListener("resize", () => {
+    moveGlider($(".cat-tab.active", categoryTabs));
+  });
+
+  function getFilteredCourses() {
+    const q = state.search.trim().toLowerCase();
+    return courses.filter((c) => {
+      const matchCat = state.category === "all" || c.category === state.category;
+      const matchLevel = state.level === "all" || c.level === state.level;
+      const matchFormat = state.format === "all" || c.format === state.format;
+      const matchQuery =
+        !q ||
+        c.title.toLowerCase().includes(q) ||
+        c.partner.toLowerCase().includes(q) ||
+        c.summary.toLowerCase().includes(q) ||
+        c.skills.some((s) => s.toLowerCase().includes(q));
+      return matchCat && matchLevel && matchFormat && matchQuery;
+    });
+  }
 
   function renderCourses() {
-    resultsCount.textContent = `Showing ${courses.length} university tracks`;
-    courseGrid.innerHTML = courses
+    const filtered = getFilteredCourses();
+    resultsCount.textContent = `Showing ${filtered.length} of ${courses.length} university tracks`;
+
+    const hasActiveFilters =
+      state.category !== "all" || state.search || state.level !== "all" || state.format !== "all";
+    resetFiltersBtn.classList.toggle("hidden", !hasActiveFilters);
+
+    if (!filtered.length) {
+      courseGrid.innerHTML = `
+        <div class="empty-state">
+          <h3>No matching tracks found</h3>
+          <p>Try clearing one of your filters or searching another university partner.</p>
+        </div>
+      `;
+      return;
+    }
+
+    courseGrid.innerHTML = filtered
       .map((c, idx) => {
-        const isSaved = savedIds.includes(c.id);
+        const isSaved = state.savedIds.includes(c.id);
         return `
           <article class="course-card" style="animation-delay:${idx * 0.045}s">
             <div class="course-art" style="background:${c.gradient}">
@@ -122,5 +177,68 @@
       .join("");
   }
 
+  $$(".cat-tab", categoryTabs).forEach((tab) => {
+    tab.addEventListener("click", () => {
+      $$(".cat-tab", categoryTabs).forEach((t) => {
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+      moveGlider(tab);
+      state.category = tab.dataset.cat;
+      renderCourses();
+    });
+  });
+
+  catalogSearch.addEventListener("input", (e) => {
+    state.search = e.target.value;
+    renderCourses();
+  });
+
+  levelSelect.addEventListener("change", (e) => {
+    state.level = e.target.value;
+    renderCourses();
+  });
+
+  formatSelect.addEventListener("change", (e) => {
+    state.format = e.target.value;
+    renderCourses();
+  });
+
+  resetFiltersBtn.addEventListener("click", () => {
+    state.category = "all";
+    state.search = "";
+    state.level = "all";
+    state.format = "all";
+    catalogSearch.value = "";
+    levelSelect.value = "all";
+    formatSelect.value = "all";
+    const allTab = $('.cat-tab[data-cat="all"]', categoryTabs);
+    $$(".cat-tab", categoryTabs).forEach((t) => t.classList.remove("active"));
+    allTab.classList.add("active");
+    moveGlider(allTab);
+    renderCourses();
+  });
+
+  $("#heroSearchForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const val = $("#heroSearchInput").value.trim();
+    state.search = val;
+    catalogSearch.value = val;
+    renderCourses();
+    $("#catalog").scrollIntoView({ behavior: "smooth" });
+  });
+
+  $$(".intent-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const cat = chip.dataset.filter;
+      const targetTab = $(`.cat-tab[data-cat="${cat}"]`, categoryTabs);
+      if (targetTab) targetTab.click();
+      $("#catalog").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
   renderCourses();
+  requestAnimationFrame(() => moveGlider($(".cat-tab.active", categoryTabs)));
 })();
