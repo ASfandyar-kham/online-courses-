@@ -1,0 +1,199 @@
+:root {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #08090c;
+  --bg-elevated: #111319;
+  --bg-card: rgba(19, 22, 30, 0.72);
+  --bg-card-solid: #141720;
+  --bg-glass: rgba(16, 18, 25, 0.72);
+  --text: #f4f5f7;
+  --text-muted: #9aa2b1;
+  --text-subtle: #666e7d;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  --accent: #c8f550;
+  --accent-ink: #090b0f;
+  --accent-warm: #ff7350;
+  --accent-cool: #7c8cff;
+  --shadow-lg: 0 28px 80px -20px rgba(0, 0, 0, 0.7);
+  --shadow-card: 0 12px 36px -14px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="light"] {
+  --bg: #f6f4ef;
+  --bg-elevated: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.82);
+  --bg-card-solid: #ffffff;
+  --bg-glass: rgba(246, 244, 239, 0.82);
+  --text: #12141a;
+  --text-muted: #525966;
+  --text-subtle: #7c8391;
+  --border: rgba(18, 20, 26, 0.09);
+  --border-strong: rgba(18, 20, 26, 0.2);
+
+  --accent: #b4e635;
+  --accent-ink: #0f1208;
+  --accent-warm: #e85535;
+  --accent-cool: #4e5ef0;
+  --shadow-lg: 0 28px 70px -24px rgba(18, 20, 26, 0.16);
+  --shadow-card: 0 10px 30px -12px rgba(18, 20, 26, 0.1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  overflow-x: hidden;
+  transition: background-color 0.35s var(--ease-out-expo), color 0.35s var(--ease-out-expo);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.container {
+  width: min(1240px, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aura {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.26;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+[data-theme="light"] .aura {
+  opacity: 0.22;
+}
+
+.aura-1 {
+  width: 46vw;
+  height: 46vw;
+  top: -14vw;
+  left: -8vw;
+  background: radial-gradient(circle, var(--accent-cool), transparent 68%);
+}
+
+.aura-2 {
+  width: 40vw;
+  height: 40vw;
+  top: 22vh;
+  right: -10vw;
+  background: radial-gradient(circle, var(--accent), transparent 70%);
+  animation-delay: -6s;
+}
+
+.aura-3 {
+  width: 36vw;
+  height: 36vw;
+  bottom: -12vw;
+  left: 26vw;
+  background: radial-gradient(circle, var(--accent-warm), transparent 70%);
+  animation-delay: -11s;
+}
+
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.cursor-glow {
+  position: fixed;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(200, 245, 80, 0.08), transparent 65%);
+  transition: opacity 0.3s ease;
+  opacity: 0;
+}
+
+@keyframes drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(4vw, 3vh, 0) scale(1.08); }
+}
+
+.site-footer {
+  padding: 4rem 0 2.5rem;
+  margin-top: 3rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--text-subtle);
+}
+
+.mono-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--text-subtle);
+}
