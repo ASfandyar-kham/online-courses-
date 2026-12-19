@@ -1592,3 +1592,195 @@ button {
 [data-theme="light"] .code-block {
   color: #1f2937;
 }
+
+/* Pricing & outcomes */
+.billing-toggle {
+  margin-top: 1.4rem;
+  display: inline-flex;
+  padding: 0.3rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+}
+
+.bill-btn {
+  border: 0;
+  background: transparent;
+  padding: 0.48rem 1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.bill-btn.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.save-badge {
+  font-size: 0.7rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: var(--radius-pill);
+  background: rgba(8, 9, 12, 0.16);
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.price-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.8rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+}
+
+.price-card.featured-tier {
+  border-color: var(--accent);
+  box-shadow: 0 24px 60px -24px rgba(200, 245, 80, 0.25);
+}
+
+.popular-ribbon {
+  position: absolute;
+  top: -12px;
+  right: 22px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.28rem 0.75rem;
+  border-radius: var(--radius-pill);
+}
+
+.tier-name { font-weight: 800; font-size: 1.15rem; }
+.tier-sub { margin: 0.35rem 0 0; font-size: 0.86rem; color: var(--text-muted); }
+
+.price-val {
+  display: flex;
+  align-items: baseline;
+  gap: 0.2rem;
+  margin: 1.4rem 0;
+}
+
+.currency { font-size: 1.2rem; font-weight: 700; }
+.amount { font-size: 2.8rem; font-weight: 800; letter-spacing: -0.04em; }
+.period { font-size: 0.85rem; color: var(--text-subtle); margin-left: 0.25rem; }
+
+.price-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.8rem;
+  display: grid;
+  gap: 0.7rem;
+  font-size: 0.88rem;
+}
+
+.price-list li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+
+.price-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+[data-theme="light"] .price-list li::before {
+  color: #466500;
+}
+
+.price-list li.muted-item {
+  color: var(--text-subtle);
+  text-decoration: line-through;
+}
+
+.price-list li.muted-item::before {
+  content: "—";
+  color: var(--text-subtle);
+}
+
+.price-card button { margin-top: auto; }
+
+.outcomes-banner {
+  display: grid;
+  grid-template-columns: 0.9fr 1.3fr;
+  gap: 2rem;
+  padding: 2.2rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+}
+
+.outcomes-copy p {
+  color: var(--text-muted);
+  margin-top: 0.8rem;
+}
+
+.testimonial-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.quote-card {
+  margin: 0;
+  padding: 1.35rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.quote-card p { margin: 0; font-size: 0.9rem; line-height: 1.55; }
+.quote-card footer { display: flex; align-items: center; gap: 0.7rem; }
+
+.q-av {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.quote-card footer strong { display: block; font-size: 0.86rem; }
+.quote-card footer span { font-size: 0.76rem; color: var(--text-subtle); }
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 3rem;
+  margin-bottom: 2.5rem;
+}
+
+.footer-brand { max-width: 320px; }
+.footer-brand p { color: var(--text-muted); font-size: 0.88rem; margin-top: 0.75rem; }
+
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(120px, 1fr));
+  gap: 2rem;
+}
+
+.footer-cols h4 { margin: 0 0 0.75rem; font-size: 0.85rem; }
+.footer-cols a { display: block; font-size: 0.84rem; color: var(--text-muted); padding-block: 0.25rem; }
+.footer-cols a:hover { color: var(--text); }
