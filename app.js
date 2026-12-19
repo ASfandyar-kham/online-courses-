@@ -78,4 +78,49 @@
     });
   }
   animateCounters();
+  const { courses } = window.MERIDIAN_DATA;
+  const courseGrid = $("#courseGrid");
+  const resultsCount = $("#resultsCount");
+  const savedIds = JSON.parse(localStorage.getItem("meridian_saved") || '["agentic-systems"]');
+
+  function renderCourses() {
+    resultsCount.textContent = `Showing ${courses.length} university tracks`;
+    courseGrid.innerHTML = courses
+      .map((c, idx) => {
+        const isSaved = savedIds.includes(c.id);
+        return `
+          <article class="course-card" style="animation-delay:${idx * 0.045}s">
+            <div class="course-art" style="background:${c.gradient}">
+              <span class="course-shape" style="width:110px;height:110px;right:-22px;top:-24px;background:${c.shapeA};opacity:0.35"></span>
+              <span class="course-shape" style="width:74px;height:74px;left:18%;bottom:-24px;background:${c.shapeB};opacity:0.4"></span>
+              <div class="course-art-top">
+                <span class="format-pill">${c.format} • ${c.level}</span>
+                <button class="save-heart ${isSaved ? "saved" : ""}" data-save-id="${c.id}" type="button" aria-label="Save course">
+                  ${isSaved ? "♥" : "♡"}
+                </button>
+              </div>
+              <div class="course-art-partner">${c.partner}</div>
+            </div>
+            <h3 class="course-title">${c.title}</h3>
+            <p class="course-desc">${c.summary}</p>
+            <div class="skill-tags">
+              ${c.skills.slice(0, 3).map((s) => `<span class="skill-tag">${s}</span>`).join("")}
+            </div>
+            <div class="course-foot">
+              <div class="course-stats">
+                <span class="star-rating">★ ${c.rating.toFixed(1)}</span>
+                <span>(${c.learners})</span>
+                <span>• ${c.duration}</span>
+              </div>
+              <div class="card-actions">
+                <button class="btn-ghost-sm inspect-trigger" data-course-id="${c.id}" type="button">Syllabus →</button>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  renderCourses();
 })();
