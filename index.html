@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Ambient Background Layers -->
   <div class="ambient-canvas" aria-hidden="true">
     <div class="aura aura-1"></div>
     <div class="aura aura-2"></div>
@@ -74,6 +75,7 @@
       </div>
     </nav>
 
+    <!-- Mobile Dropdown Sheet -->
     <div class="mobile-sheet" id="mobileSheet" aria-hidden="true">
       <a href="#catalog" class="mobile-link">Explore Catalog</a>
       <a href="#roadmaps" class="mobile-link">Career Paths</a>
@@ -87,6 +89,7 @@
   </header>
 
   <main id="top">
+    <!-- Hero Section -->
     <section class="hero container">
       <div class="hero-grid">
         <div class="hero-copy">
@@ -103,6 +106,7 @@
             University-backed specializations, hands-on research labs, and verified industry credentials—delivered inside a calm, tactile workspace built for deep focus.
           </p>
 
+          <!-- Interactive Career Intent Bar -->
           <div class="intent-box reveal-up" data-delay="3">
             <form class="intent-form" id="heroSearchForm">
               <svg class="intent-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -126,6 +130,7 @@
             </div>
           </div>
 
+          <!-- Animated Social Proof Metrics -->
           <div class="hero-metrics reveal-up" data-delay="4">
             <div class="metric-item">
               <span class="metric-val" data-count="4.9" data-decimals="1">4.9</span><span class="metric-unit">/5</span>
@@ -144,8 +149,10 @@
           </div>
         </div>
 
+        <!-- 2026 Spatial Bento Showcase -->
         <div class="hero-visual reveal-up" data-delay="2">
           <div class="bento-stack" id="heroBento">
+            <!-- Main Featured Live Card -->
             <article class="bento-card bento-featured tilt-card" data-course-id="agentic-systems">
               <div class="bento-card-top">
                 <span class="partner-badge">
@@ -177,6 +184,7 @@
               </div>
             </article>
 
+            <!-- Mini Widget 1: Verified Certificate -->
             <div class="bento-card bento-mini tilt-card">
               <div class="mini-header">
                 <span class="mono-tag">CREDENTIAL #MR-904</span>
@@ -189,6 +197,7 @@
               </div>
             </div>
 
+            <!-- Mini Widget 2: Weekly Focus Streak -->
             <div class="bento-card bento-streak tilt-card">
               <div class="streak-top">
                 <span class="streak-num">14d</span>
@@ -209,6 +218,7 @@
       </div>
     </section>
 
+    <!-- Infinite Partner Marquee -->
     <section class="marquee-section" aria-label="Partner institutions">
       <div class="marquee-label">CREDENTIALS CO-AUTHORED WITH</div>
       <div class="marquee-track">
@@ -250,6 +260,8 @@
         </div>
       </div>
     </section>
+
+    <!-- Interactive Course Catalog -->
     <section class="section container" id="catalog">
       <div class="section-head reveal-up">
         <div>
@@ -259,6 +271,7 @@
         <p class="section-desc">Filter by discipline, difficulty, or credential type. Click any card to inspect the weekly syllabus or add it to your personal learning path.</p>
       </div>
 
+      <!-- Filter & Control Bar -->
       <div class="catalog-controls reveal-up">
         <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Course categories">
           <span class="tab-glider" id="tabGlider" aria-hidden="true"></span>
@@ -295,14 +308,17 @@
         </div>
       </div>
 
+      <!-- Active Results Count -->
       <div class="catalog-meta">
         <span id="resultsCount">Showing 9 courses</span>
         <button class="reset-btn hidden" id="resetFiltersBtn" type="button">Reset filters</button>
       </div>
 
+      <!-- Course Cards Grid -->
       <div class="course-grid" id="courseGrid"></div>
     </section>
 
+    <!-- Interactive Career Roadmaps -->
     <section class="section container" id="roadmaps">
       <div class="roadmap-shell reveal-up">
         <div class="roadmap-head">
@@ -317,10 +333,13 @@
           </div>
         </div>
 
-        <div class="roadmap-body" id="roadmapContent"></div>
+        <div class="roadmap-body" id="roadmapContent">
+          <!-- Populated dynamically by app.js -->
+        </div>
       </div>
     </section>
 
+    <!-- Interactive 2026 Learning Studio Preview -->
     <section class="section container" id="studio">
       <div class="section-head reveal-up">
         <div>
@@ -347,19 +366,231 @@
           </div>
         </div>
 
-        <div class="studio-viewport" id="studioViewport"></div>
+        <div class="studio-viewport" id="studioViewport">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Membership, MasterTrack & University Degrees -->
+    <section class="section container" id="degrees">
+      <div class="section-head centered reveal-up">
+        <span class="section-kicker">FLEXIBLE CREDENTIAL TIERS</span>
+        <h2 class="section-title">Audit freely, or unlock <span class="serif-italic">university-verified</span> pathways.</h2>
+        <div class="billing-toggle" id="billingToggle">
+          <button type="button" class="bill-btn active" data-billing="monthly">Monthly</button>
+          <button type="button" class="bill-btn" data-billing="annual">Annual <span class="save-badge">Save 30%</span></button>
+        </div>
+      </div>
+
+      <div class="pricing-grid reveal-up">
+        <article class="price-card">
+          <div class="price-head">
+            <span class="tier-name">Open Audit</span>
+            <p class="tier-sub">Explore lectures &amp; readings from 160+ institutions.</p>
+          </div>
+          <div class="price-val">
+            <span class="currency">$</span><span class="amount" data-monthly="0" data-annual="0">0</span>
+            <span class="period">/ forever</span>
+          </div>
+          <ul class="price-list">
+            <li>Full access to lecture videos &amp; transcripts</li>
+            <li>Interactive concept checkpoints</li>
+            <li>Community study lounges</li>
+            <li class="muted-item">Graded labs &amp; verified certificates</li>
+          </ul>
+          <button class="btn-secondary full-width open-join" type="button">Audit Any Course</button>
+        </article>
+
+        <article class="price-card featured-tier">
+          <div class="popular-ribbon">Most Popular</div>
+          <div class="price-head">
+            <span class="tier-name">Meridian Plus</span>
+            <p class="tier-sub">Unlimited specializations, sandboxes &amp; verified certs.</p>
+          </div>
+          <div class="price-val">
+            <span class="currency">$</span><span class="amount" data-monthly="49" data-annual="34">65</span>
+            <span class="period">/ month</span>
+          </div>
+          <ul class="price-list">
+            <li>Unlimited access to 4,200+ courses &amp; labs</li>
+            <li>Cloud GPU &amp; design sandboxes included</li>
+            <li>University-signed verified certificates</li>
+            <li>AI Socratic tutor &amp; portfolio review</li>
+          </ul>
+          <button class="btn-primary full-width open-join" type="button">Start 7-Day Free Trial</button>
+        </article>
+
+        <article class="price-card">
+          <div class="price-head">
+            <span class="tier-name">MasterTrack &amp; Teams</span>
+            <p class="tier-sub">Credit-bearing modules &amp; enterprise cohorts.</p>
+          </div>
+          <div class="price-val">
+            <span class="currency">$</span><span class="amount" data-monthly="189" data-annual="132">189</span>
+            <span class="period">/ month</span>
+          </div>
+          <ul class="price-list">
+            <li>Stackable university degree credits</li>
+            <li>Weekly live faculty office hours</li>
+            <li>SSO, team skill matrix &amp; analytics</li>
+            <li>Dedicated career placement mentor</li>
+          </ul>
+          <button class="btn-secondary full-width open-join" type="button">Request Cohort Seat</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Learner Outcomes Bento -->
+    <section class="section container">
+      <div class="outcomes-banner reveal-up">
+        <div class="outcomes-copy">
+          <span class="section-kicker">ALUMNI OUTCOMES</span>
+          <h2 class="section-title">Built for people who <span class="serif-italic">ship</span> after the final module.</h2>
+          <p>Every Meridian track ends in a peer-reviewed capstone artifact—never a throwaway multiple-choice quiz.</p>
+        </div>
+        <div class="testimonial-cards">
+          <blockquote class="quote-card">
+            <p>“Finishing the ETH Zürich &amp; Stanford Systems specialization gave me a production Rust inference engine in my portfolio—I got two staff offers in three weeks.”</p>
+            <footer>
+              <span class="q-av" style="--bg:#C8F550; color:#09090B">NK</span>
+              <div>
+                <strong>Nadia Kovacs</strong>
+                <span>Staff ML Engineer • Zurich</span>
+              </div>
+            </footer>
+          </blockquote>
+          <blockquote class="quote-card">
+            <p>“Unlike legacy MOOCs that feel like 2012 spreadsheets, Meridian’s studio kept me in a flow state. The spatial design critique alone was worth a year of tuition.”</p>
+            <footer>
+              <span class="q-av" style="--bg:#7C8CFF">DT</span>
+              <div>
+                <strong>Devon Takahashi</strong>
+                <span>Principal Product Designer • Tokyo</span>
+              </div>
+            </footer>
+          </blockquote>
+        </div>
       </div>
     </section>
   </main>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
-
+  <!-- Editorial Footer -->
   <footer class="site-footer container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <span class="brand-name">meridian<span class="brand-dot">.</span></span>
+        </a>
+        <p>Open university credentials and tactile learning studios, co-designed with leading global research institutions.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h4>Tracks</h4>
+          <a href="#catalog">AI &amp; Agents</a>
+          <a href="#catalog">Design Systems</a>
+          <a href="#catalog">Distributed Engineering</a>
+          <a href="#catalog">Climate &amp; Bio</a>
+        </div>
+        <div>
+          <h4>Credentials</h4>
+          <a href="#roadmaps">Career Roadmaps</a>
+          <a href="#degrees">MasterTrack Credits</a>
+          <a href="#degrees">Meridian Plus</a>
+          <a href="#studio">Verify a Certificate</a>
+        </div>
+        <div>
+          <h4>Institutions</h4>
+          <a href="#top">Partner Universities</a>
+          <a href="#top">Faculty Portal</a>
+          <a href="#top">Enterprise Cohorts</a>
+          <a href="#top">Financial Aid</a>
+        </div>
+      </div>
+    </div>
     <div class="footer-bottom">
       <span>© 2026 Meridian Open Learning Atelier. Craft-first educational UI.</span>
       <span class="mono-tag">ACCESSIBILITY: WCAG AA • REDUCED-MOTION READY</span>
     </div>
   </footer>
+
+  <!-- Course Syllabus & Detail Modal -->
+  <div class="modal-backdrop" id="courseModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel" id="modalPanel">
+      <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close course details">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Command Palette Search Modal (⌘K) -->
+  <div class="modal-backdrop" id="cmdModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Quick search">
+    <div class="cmd-panel">
+      <div class="cmd-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input type="text" id="cmdInput" placeholder="Search courses, universities, skills (e.g., Stanford, Rust, Figma)..." autocomplete="off" />
+        <kbd class="kbd-hint">ESC</kbd>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+    </div>
+  </div>
+
+  <!-- My Learning Path Slide-over Drawer -->
+  <div class="drawer-backdrop" id="pathDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="My Learning Path">
+    <aside class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <span class="mono-tag">PERSONAL CURRICULUM</span>
+          <h3>My Learning Path</h3>
+        </div>
+        <button class="modal-close static" id="closeDrawerBtn" type="button" aria-label="Close drawer">✕</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+      <div class="drawer-foot">
+        <div class="drawer-summary">
+          <span>Estimated Study Time</span>
+          <strong id="drawerHours">0 hrs</strong>
+        </div>
+        <button class="btn-primary full-width" id="launchCohortBtn" type="button">Launch Study Session</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Join / Onboarding Modal -->
+  <div class="modal-backdrop" id="joinModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="joinTitle">
+    <div class="modal-panel small-modal">
+      <button class="modal-close" id="closeJoinBtn" type="button" aria-label="Close sign up">✕</button>
+      <span class="section-kicker">MERIDIAN ACCESS</span>
+      <h3 id="joinTitle" class="modal-heading">Create your learner studio</h3>
+      <p class="modal-sub">Audit 4,200+ university courses for free, or start a 7-day verified credential trial.</p>
+      <form id="joinForm" class="join-form">
+        <label>
+          <span>Full name</span>
+          <input type="text" required placeholder="Alex Rivera" />
+        </label>
+        <label>
+          <span>Email address</span>
+          <input type="email" required placeholder="alex@university.edu" />
+        </label>
+        <label>
+          <span>Primary goal</span>
+          <select>
+            <option>AI &amp; Machine Learning Specialization</option>
+            <option>Product &amp; Spatial Design</option>
+            <option>Systems &amp; Cloud Engineering</option>
+            <option>Degree / MasterTrack Credits</option>
+          </select>
+        </label>
+        <button type="submit" class="btn-primary full-width">Enter Meridian Studio →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
