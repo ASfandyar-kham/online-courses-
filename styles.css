@@ -989,6 +989,10 @@ button {
   padding: 5.5rem 0 2rem;
 }
 
+section[id] {
+  scroll-margin-top: 90px;
+}
+
 .section-head {
   display: flex;
   align-items: flex-end;
