@@ -2288,3 +2288,17 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+@media print {
+  .ambient-canvas,
+  .cursor-glow,
+  .site-header,
+  .toast-stack {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #111;
+  }
+}
